@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Usercontroller;
 use Illuminate\Support\Facades\Route;
@@ -14,8 +15,10 @@ Route::get('/dashboard',[Usercontroller::class,'home'])
 Route::prefix('admin')->middleware(['auth','admin'])->group(function(){
     Route::get('/dashboard', [Usercontroller::class,'index'])
     ->name('admin.dashboard');
-   Route::get('/dashboard/post', [Usercontroller::class,'post']);
-   Route::get('/dashboard/createpost', [Usercontroller::class,'createpost']);
+   Route::get('/dashboard/addpost', [AdminController::class,'addpost'])
+   ->name('admin.addpost');
+   Route::post('/dashboard/addpost', [AdminController::class,'createpost'])
+   ->name('admin.createpost');
 });
 
 Route::middleware('auth')->group(function () {
