@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 use App\Models\Post;
-
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Ramsey\Uuid\Type\Time;
 
 class AdminController extends Controller
 {
@@ -17,5 +18,13 @@ class AdminController extends Controller
         $post->description=$request->description;
         $image = $request->image;
         $imagename = time().'.'.$image->getClientOriginalExtension();
+        $post->image=$imagename;
+        $post->user_name=Auth::User()->name;
+        $post->user_id=Auth::User()->id;
+        $post->save();
+        if($post->save()){
+            $request->image->move('img', $imagename);
+            return redirect()->route('admin.addpost')->with('status', 'Added Successfully');
+        }
     }
 }
