@@ -5,9 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Usercontroller;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [Usercontroller::class, 'showDataInHome'])->name('home');
 
 Route::get('/dashboard',[Usercontroller::class,'home'])
 ->middleware(['auth', 'verified'])->name('dashboard');
@@ -18,7 +16,7 @@ Route::prefix('admin')->middleware(['auth','admin'])->group(function(){
    Route::get('/dashboard/addpost', [AdminController::class,'addpost'])
    ->name('admin.addpost');
    Route::post('/dashboard/addpost', [AdminController::class,'createpost'])
-   ->name('admin.createpost');
+   ->name('admin.create post');
 });
 
 Route::middleware('auth')->group(function () {

@@ -1,11 +1,17 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Post;
 use Illuminate\Http\Request;
+
+use function Pest\Laravel\post;
 
 class Usercontroller extends Controller
 {
+    public function showDataInHome(){
+        $post=Post::all();
+        return view('home', compact('post'));
+    }
     public function index(Request $request){
         if($request->user()->usertype=='admin'){
             return view('admin.dashboard');
