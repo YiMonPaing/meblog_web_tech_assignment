@@ -6,7 +6,7 @@ use App\Http\Controllers\Usercontroller;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [Usercontroller::class, 'showDataInHome'])->name('home');
-
+Route::get('/fullpost/{id}',[Usercontroller::class, 'showFullPost'])->name('fullpost');
 Route::get('/dashboard',[Usercontroller::class,'home'])
 ->middleware(['auth', 'verified'])->name('dashboard');
 

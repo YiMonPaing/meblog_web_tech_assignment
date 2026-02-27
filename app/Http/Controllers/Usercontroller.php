@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 use App\Models\Post;
 use Illuminate\Http\Request;
-
 use function Pest\Laravel\post;
 
 class Usercontroller extends Controller
@@ -11,6 +10,11 @@ class Usercontroller extends Controller
     public function showDataInHome(){
         $post=Post::all();
         return view('home', compact('post'));
+    }
+    
+    public function showFullPost($id){
+        $post=Post::findOrFail($id);
+        return view('fullpost',compact('post'));
     }
     public function index(Request $request){
         if($request->user()->usertype=='admin'){
