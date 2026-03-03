@@ -32,4 +32,9 @@ class AdminController extends Controller
         $post = Post::all();
         return view('admin.allpost', compact('post'));
     }
+
+    public function updatePost($id){
+        $post = Post::findOrFail($id);
+        return view('admin.updatepost',compact('post'));
+    }
 }
