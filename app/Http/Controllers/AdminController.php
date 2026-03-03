@@ -27,4 +27,9 @@ class AdminController extends Controller
             return redirect()->route('admin.addpost')->with('status', 'Added Successfully');
         }
     }
+
+    public function allpost(){
+        $post = Post::all();
+        return view('admin.allpost', compact('post'));
+    }
 }
