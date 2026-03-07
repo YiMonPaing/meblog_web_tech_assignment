@@ -37,4 +37,21 @@ class AdminController extends Controller
         $post = Post::findOrFail($id);
         return view('admin.updatepost',compact('post'));
     }
+
+    public function postupdate(Request $request){
+        $post = new Post();
+        $post->title =$request->title;
+        $post->description=$request->description;
+        if($image = $request->image){
+            $imagename = time().'.'.$image->getClientOriginalExtension();
+            $post->image=$imagename;
+        }
+        $post->user_name=Auth::User()->name;
+        $post->user_id=Auth::User()->id;
+        $post->save();
+        if($image = $request->image&&$post->save()){
+            $request->image->move('img', $imagename);
+        }
+        return redirect()->route('admin.update')->with('status', 'Updated Successfully');
+    }
 }

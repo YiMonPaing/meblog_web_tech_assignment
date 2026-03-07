@@ -21,6 +21,8 @@ Route::prefix('admin')->middleware(['auth','admin'])->group(function(){
    ->name('admin.allpost');
    Route::get('/dashboard/allpost/{id}', [AdminController::class,'updatePost'])
    ->name('admin.update');
+   Route::post('/dashboard/allpost/', [AdminController::class,'postupdate'])
+   ->name('admin.postupdate');
 });
 
 Route::middleware('auth')->group(function () {

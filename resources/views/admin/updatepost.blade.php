@@ -18,16 +18,17 @@
                         {{ session('status') }}
                     </div>                    
                     @endif
-                    <form action="" method="post"
+                    <form action="{{ route('admin.postupdate') }}" method="post"
                     enctype="multipart/form-data">
                     @csrf
                         <input type="text" name="title" value="{{ $post->title }}"><br><br><br>
-                        <textarea style="width: 400px; height: 400px;" name="description" id="">
-                            Write Post Here!
+                        <textarea style="width: 400px; height: 400px;" name="description", id="">
+                            {{$post->description}}
                         </textarea><br><br><br>
+                        <img src="{{ assert('img/'.$post->image) }}" alt="{{ $post->image }}">
                         <input type="file" name="image"><br><br><br>
                         <input style="border: 1px solid green; text-align: center; padding: 10px"  
-                        type="submit" name="submit" value="add post">
+                        type="submit" name="submit" value="update post">
                     </form>
                 </div>
             </div>
