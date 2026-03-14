@@ -25,7 +25,10 @@
                         <textarea style="width: 400px; height: 400px;" name="description", id="">
                             {{$post->description}}
                         </textarea><br><br><br>
-                        <img src="{{ assert('img/'.$post->image) }}" alt="{{ $post->image }}">
+                        <label>Old Image</label>
+                        <img src="{{ assert('img/'.$post->image) }}" style="width: 100px; height: 100px" 
+                        alt="{{ $post->image }}">
+                        <lable>Uplode new Image</lable>
                         <input type="file" name="image"><br><br><br>
                         <input style="border: 1px solid green; text-align: center; padding: 10px"  
                         type="submit" name="submit" value="update post">

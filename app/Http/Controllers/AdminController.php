@@ -52,6 +52,6 @@ class AdminController extends Controller
         if($image = $request->image&&$post->save()){
             $request->image->move('img', $imagename);
         }
-        return redirect()->route('admin.update')->with('status', 'Updated Successfully');
+        return redirect()->route('admin.allpost')->with('status', 'Updated Successfully');
     }
 }
